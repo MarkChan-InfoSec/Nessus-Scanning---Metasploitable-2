@@ -42,7 +42,6 @@ Use code with caution.
 • Verify Port 5900 is Closed:
 ```bash
 sudo netstat -tulnp | grep 5900
-Use code with caution.
 ```
 • Verification Status: Resolved (Port 5900/tcp closed; Critical finding cleared on re-scan).
 
