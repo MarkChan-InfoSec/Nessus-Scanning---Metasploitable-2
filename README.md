@@ -46,7 +46,7 @@ Use code with caution.
 ```
 • Verification Status: Resolved (Port 5900/tcp closed; Critical finding cleared on re-scan).
 
-2. Bind Shell Backdoor Detection
+# 2. Bind Shell Backdoor Detection
 
 • Severity: Critical | CVSS v3.0: 9.8 | Port: 1524/tcp
 
