@@ -78,13 +78,12 @@ sudo netstat -tulnp | grep 1524
 
 # Verification Evidence (Before & After)
 
-<img width="1920" height="1080" alt="Beforer remediation screenshot 1" src="https://github.com/user-attachments/assets/d7f03085-0f63-405c-83bb-d298602fb779" />
+Baseline Scan results (Before Remediation)
+
+<img width="1920" height="1080" alt="Beforer remediation screenshot 1" src="https://github.com/user-attachments/assets/7bb6135b-dde4-42a1-9ce6-cd3b9d9c3e14" />
 
 
-# Baseline Scan results (Before Remediation)
-
-
-# Verification Scan (After Remediation)
+Verification Scan (After Remediation)
 
 
 
