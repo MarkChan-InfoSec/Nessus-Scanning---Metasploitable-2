@@ -26,11 +26,14 @@ This project demonstrates an end-to-end vulnerability assessment and remediation
 Vulnerability Triage & Remediation Log
 
 
-1. VNC Server 'password' Password
+# 1. VNC Server 'password' Password
 
 • Severity: Critical | CVSS v3.0: 10.0 | Port: 5900/tcp
+
 • Plugin Family: Gain a shell remotely
+
 • Risk Analysis: The VNC service was exposed to the network using the factory default password (password), allowing an attacker to gain immediate graphical root access without brute-force effort.
+
 • Terminate Active VNC Process:
 ```bash
 sudo killall Xrealvnc
@@ -46,8 +49,11 @@ Use code with caution.
 2. Bind Shell Backdoor Detection
 
 • Severity: Critical | CVSS v3.0: 9.8 | Port: 1524/tcp
+
 • Plugin Family: Backdoors
+
 • Risk Analysis: An active root shell (ingreslock) was bound to TCP port 1524 via inetd, granting immediate unauthenticated remote command execution to any host on the subnet.
+
 • Disable ingreslock & Restart openbsd-inetd:
 ```bash
 sudo sed -i 's/^ingreslock/#ingreslock/' /etc/inetd.conf
@@ -63,8 +69,11 @@ sudo netstat -tulnp | grep 1524
 # 3. Canonical Ubuntu Linux SEoL (8.04.x)
 
 • Severity: Critical | CVSS v3.0: 10.0
+
 • Plugin Family: General
+
 • Risk Analysis: Ubuntu 8.04 reached End-of-Life (EoL) and no longer receives vendor security updates, leaving core system libraries vulnerable to unpatched exploits.
+
 • Enterprise Recommendation: Because EoL operating systems cannot be remediated through standard package updates, this asset should be decommissioned and its workloads migrated to a supported LTS release (e.g., Ubuntu 24.04 LTS).
 
 # Verification Evidence (Before & After)
