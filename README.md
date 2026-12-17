@@ -1,6 +1,7 @@
 # Nessus-Scanning---Metasploitable-2
 This is a lab showcasing vulnerability scanning of Metasploitable 2 virtual machine before and after remediation
 
+Note: No real systems or machines were tested during the execution of this lab.
 
 # Executive Summary
 
