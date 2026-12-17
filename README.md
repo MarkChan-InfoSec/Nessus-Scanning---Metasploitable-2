@@ -32,13 +32,15 @@ Vulnerability Triage & Remediation Log
 • Plugin Family: Gain a shell remotely
 • Risk Analysis: The VNC service was exposed to the network using the factory default password (password), allowing an attacker to gain immediate graphical root access without brute-force effort.
 • Terminate Active VNC Process:
-bash
+```bash
 sudo killall Xrealvnc
+```
 Use code with caution.
 • Verify Port 5900 is Closed:
-bash
+```bash
 sudo netstat -tulnp | grep 5900
 Use code with caution.
+```
 • Verification Status: Resolved (Port 5900/tcp closed; Critical finding cleared on re-scan).
 
 2. Bind Shell Backdoor Detection
@@ -47,15 +49,23 @@ Use code with caution.
 • Plugin Family: Backdoors
 • Risk Analysis: An active root shell (ingreslock) was bound to TCP port 1524 via inetd, granting immediate unauthenticated remote command execution to any host on the subnet.
 • Disable ingreslock & Restart openbsd-inetd:
-bash
+```bash
 sudo sed -i 's/^ingreslock/#ingreslock/' /etc/inetd.conf
 sudo /etc/init.d/openbsd-inetd restart
-Use code with caution.
+```
 • Verify Port 1524 is Closed:
-bash
+```bash
 sudo netstat -tulnp | grep 1524
-Use code with caution.
+```
 • Verification Status: Resolved (Service disabled persistently in /etc/inetd.conf; Critical finding cleared on re-scan).
+
+
+# 3. Canonical Ubuntu Linux SEoL (8.04.x)
+
+• Severity: Critical | CVSS v3.0: 10.0
+• Plugin Family: General
+• Risk Analysis: Ubuntu 8.04 reached End-of-Life (EoL) and no longer receives vendor security updates, leaving core system libraries vulnerable to unpatched exploits.
+• Enterprise Recommendation: Because EoL operating systems cannot be remediated through standard package updates, this asset should be decommissioned and its workloads migrated to a supported LTS release (e.g., Ubuntu 24.04 LTS).
 
 # Verification Evidence (Before & After)
 
