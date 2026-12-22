@@ -44,10 +44,10 @@ ifconfig
 If no other problems and alll requirements are met then you are ready with the Vulnerability Assessment on Metasploitable 2 VM
 
 
-Vulnerability Triage & Remediation Log
+## Vulnerability Triage & Remediation Log
 
 
-# 1. VNC Server 'password' Password
+### 1. VNC Server 'password' Password
 <img width="1677" height="868" alt="image" src="https://github.com/user-attachments/assets/93c58e78-4238-4905-8035-9e7c594b817c" />
 
 • Severity: Critical | CVSS v3.0: 10.0 | Port: 5900/tcp
@@ -67,7 +67,7 @@ sudo netstat -tulnp | grep 5900
 ```
 • Verification Status: Resolved (Port 5900/tcp closed; Critical finding cleared on re-scan).
 
-# 2. Bind Shell Backdoor Detection
+### 2. Bind Shell Backdoor Detection
 <img width="1677" height="880" alt="image" src="https://github.com/user-attachments/assets/6fe62148-b1c4-45f6-b4c6-925a1b0b9e86" />
 
 • Severity: Critical | CVSS v3.0: 9.8 | Port: 1524/tcp
@@ -88,7 +88,7 @@ sudo netstat -tulnp | grep 1524
 • Verification Status: Resolved (Service disabled persistently in /etc/inetd.conf; Critical finding cleared on re-scan).
 
 
-# 3. Canonical Ubuntu Linux SEoL (8.04.x)
+### 3. Canonical Ubuntu Linux SEoL (8.04.x)
 <img width="1655" height="881" alt="image" src="https://github.com/user-attachments/assets/ca861c2e-d3d4-49c4-a982-ff030fe8bb7f" />
 
 • Severity: Critical | CVSS v3.0: 10.0
