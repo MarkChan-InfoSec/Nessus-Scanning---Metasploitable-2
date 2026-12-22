@@ -60,11 +60,15 @@ If no other problems and alll requirements are met then you are ready with the V
 ```bash
 sudo killall Xrealvnc
 ```
+<img width="572" height="70" alt="image" src="https://github.com/user-attachments/assets/bf1cbeae-ddcf-41b0-a537-29fa23b1fe07" />
+
 Use code with caution.
 • Verify Port 5900 is Closed:
 ```bash
 sudo netstat -tulnp | grep 5900
 ```
+<img width="731" height="75" alt="image" src="https://github.com/user-attachments/assets/0a40b153-b0ed-4839-9b24-0cf29345caa4" />
+
 • Verification Status: Resolved (Port 5900/tcp closed; Critical finding cleared on re-scan).
 
 
@@ -82,10 +86,14 @@ sudo netstat -tulnp | grep 5900
 sudo sed -i 's/^ingreslock/#ingreslock/' /etc/inetd.conf
 sudo /etc/init.d/openbsd-inetd restart
 ```
+<img width="731" height="77" alt="image" src="https://github.com/user-attachments/assets/be30004b-9c7c-4e20-89ab-340e16ac5dff" />
+
 • Verify Port 1524 is Closed:
 ```bash
-sudo netstat -tulnp | grep 1524
+sudo ss -ltnp | grep 1524
 ```
+<img width="556" height="45" alt="image" src="https://github.com/user-attachments/assets/a581bb8e-fc8c-49ab-95ab-85797dc91bc3" />
+
 • Verification Status: Resolved (Service disabled persistently in /etc/inetd.conf; Critical finding cleared on re-scan).
 
 
@@ -109,6 +117,8 @@ Baseline Scan results (Before Remediation)
 
 
 Verification Scan (After Remediation)
+
+
 
 
 
