@@ -138,12 +138,12 @@ sed -i '76s/.*/ssl = off/' /etc/postgresql/8.3/main/postgresql.conf
 
 # Verification Evidence (Before & After)
 
-Baseline Scan results (Before Remediation)
+### Baseline Scan results (Before Remediation)
 
 <img width="1917" height="932" alt="image" src="https://github.com/user-attachments/assets/29a7fe03-c09e-44c3-adae-dbf19795d51a" />
 
 
-Verification Scan (After Remediation)
+### Verification Scan (After Remediation)
 <img width="1896" height="931" alt="image" src="https://github.com/user-attachments/assets/635b9f2f-8d56-4dc6-ae23-ae32cd124cc6" />
 
 
