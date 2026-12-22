@@ -97,6 +97,9 @@ sudo ss -ltnp | grep 1524
 • Verification Status: Resolved (Service disabled persistently in /etc/inetd.conf; Critical finding cleared on re-scan).
 
 ### 3. SSL Version 2 and 3 Protocol Detect
+<img width="1912" height="935" alt="image" src="https://github.com/user-attachments/assets/3765ed57-2efd-4482-946e-4b29cc09eb8d" />
+<img width="1887" height="926" alt="image" src="https://github.com/user-attachments/assets/a9791749-2ebb-4fb7-a70a-f71a442ebcdb" />
+
 • Severity: Critical | CVSS 9.8
 
 Go to root user 
