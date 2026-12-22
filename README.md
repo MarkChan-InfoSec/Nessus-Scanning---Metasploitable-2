@@ -108,14 +108,14 @@ Do the postfix
 postconf -e smtpd_tls_security_level=encrypt 'smtpd_tls_mandatory_protocols=!SSLv2,!SSLv3'
 /etc/init.d/postfix restart
 ```
+<img width="727" height="98" alt="image" src="https://github.com/user-attachments/assets/90186ddb-fc8d-4100-b62d-6d529dcf504e" />
+
 Check to verify postfix has the correct settings.
 ```
 postconf smtpd_tls_security_level smtpd_tls_mandatory_protocols
 ```
 <img width="730" height="146" alt="image" src="https://github.com/user-attachments/assets/84b7a000-a840-4e48-ad33-225bb05c92cb" />
 
-
-<img width="727" height="98" alt="image" src="https://github.com/user-attachments/assets/90186ddb-fc8d-4100-b62d-6d529dcf504e" />
 
 Then PostgreSQL
 ```
@@ -144,6 +144,8 @@ Baseline Scan results (Before Remediation)
 
 
 Verification Scan (After Remediation)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/523c9680-3f8e-42a4-9c96-ca60f7fe135b" />
+
 
 
 
