@@ -23,6 +23,21 @@ This project demonstrates an end-to-end vulnerability assessment and remediation
 • Scan Template: Basic Network Scan (Unauthenticated)
 • State Management: VirtualBox Snapshots taken prior to remediation to preserve a reproducible baseline
 
+# Prerequisites/Requirements for this lab
+1. Make sure to install the Metasploitable 2 Virtual Machine by going to the Metasploitable project page on Sourceforge or on Rapid7 Metasploitable documentation page. The Metasploitable 2 will serve as your target machine and the virtual machine that you will scan for vulnerabilities.
+https://sourceforge.net/projects/metasploitable/
+
+2. Once everything is installed and your virtual machine is booted successfully go to settings in the network tab and set the network adapter to Host-only adapter. This helps your VM to connect to your host computer while keeping it isolated from external connections or devices.
+<img width="981" height="647" alt="image" src="https://github.com/user-attachments/assets/ddc46a73-e7a1-426a-9a1f-8459d6280969" />
+
+3. Once you've entered your credentials and successfully entered inside the Metasploitable 2 VM, enter the command <ifconfig> to check the new IP address of your target machine. This is the IP address that you will use in Tenable Nessus to scan this virtual machine's vulnerabilities.
+
+<img width="728" height="397" alt="image" src="https://github.com/user-attachments/assets/3b1c83c9-85ee-4ebd-b971-689159b1c4b6" />
+
+4. Always keep your Metasploitable 2 VM open for the duration of the scanning in Tenable Nessus otherwise the scanning won't be successful.
+
+If no other problems and alll requirements are met then you are ready with the Vulnerability Assessment on Metasploitable 2 VM
+
 
 Vulnerability Triage & Remediation Log
 
