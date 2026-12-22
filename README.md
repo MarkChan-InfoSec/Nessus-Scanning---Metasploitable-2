@@ -67,6 +67,7 @@ sudo netstat -tulnp | grep 5900
 ```
 • Verification Status: Resolved (Port 5900/tcp closed; Critical finding cleared on re-scan).
 
+
 ### 2. Bind Shell Backdoor Detection
 <img width="1677" height="880" alt="image" src="https://github.com/user-attachments/assets/6fe62148-b1c4-45f6-b4c6-925a1b0b9e86" />
 
@@ -86,6 +87,7 @@ sudo /etc/init.d/openbsd-inetd restart
 sudo netstat -tulnp | grep 1524
 ```
 • Verification Status: Resolved (Service disabled persistently in /etc/inetd.conf; Critical finding cleared on re-scan).
+
 
 
 ### 3. Canonical Ubuntu Linux SEoL (8.04.x)
