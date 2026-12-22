@@ -113,11 +113,11 @@ sudo ss -ltnp | grep 1524
 
 Baseline Scan results (Before Remediation)
 
-<img width="1920" height="1080" alt="Beforer remediation screenshot 1" src="https://github.com/user-attachments/assets/7bb6135b-dde4-42a1-9ce6-cd3b9d9c3e14" />
 <img width="1917" height="932" alt="image" src="https://github.com/user-attachments/assets/29a7fe03-c09e-44c3-adae-dbf19795d51a" />
 
 
 Verification Scan (After Remediation)
+
 
 
 
