@@ -58,7 +58,7 @@ If no other problems and alll requirements are met then you are ready with the V
 
 • Terminate Active VNC Process:
 ```bash
-sudo killall Xrealvnc
+sudo killall Xtightvnc
 ```
 <img width="572" height="70" alt="image" src="https://github.com/user-attachments/assets/bf1cbeae-ddcf-41b0-a537-29fa23b1fe07" />
 
@@ -96,9 +96,36 @@ sudo ss -ltnp | grep 1524
 
 • Verification Status: Resolved (Service disabled persistently in /etc/inetd.conf; Critical finding cleared on re-scan).
 
+### 3. SSL Version 2 and 3 Protocol Detect
+• Severity: Critical | CVSS 9.8
+
+Go to root user 
+```
+sudo -i
+```
+Do the postfix
+```
+postconf -e smtpd_tls_security_level=encrypt 'smtpd_tls_mandatory_protocols=!SSLv2,!SSLv3'
+/etc/init.d/postfix restart
+```
+Check to verify postfix has the correct settings.
+```
+postconf smtpd_tls_security_level smtpd_tls_mandatory_protocols
+```
+<img width="730" height="146" alt="image" src="https://github.com/user-attachments/assets/84b7a000-a840-4e48-ad33-225bb05c92cb" />
 
 
-### 3. Canonical Ubuntu Linux SEoL (8.04.x)
+<img width="727" height="98" alt="image" src="https://github.com/user-attachments/assets/90186ddb-fc8d-4100-b62d-6d529dcf504e" />
+
+Then PostgreSQL
+```
+sed -i '76s/.*/ssl = off/' /etc/postgresql/8.3/main/postgresql.conf
+/etc/init.d/postgresql-8.3 restart
+```
+<img width="731" height="92" alt="image" src="https://github.com/user-attachments/assets/756dc3ee-111c-480c-8f45-8eed57f6dc6b" />
+
+
+### 4. Canonical Ubuntu Linux SEoL (8.04.x)
 <img width="1655" height="881" alt="image" src="https://github.com/user-attachments/assets/ca861c2e-d3d4-49c4-a982-ff030fe8bb7f" />
 
 • Severity: Critical | CVSS v3.0: 10.0
