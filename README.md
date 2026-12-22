@@ -144,7 +144,8 @@ Baseline Scan results (Before Remediation)
 
 
 Verification Scan (After Remediation)
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/523c9680-3f8e-42a4-9c96-ca60f7fe135b" />
+<img width="1896" height="931" alt="image" src="https://github.com/user-attachments/assets/635b9f2f-8d56-4dc6-ae23-ae32cd124cc6" />
+
 
 
 
