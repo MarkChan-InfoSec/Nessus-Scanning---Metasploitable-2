@@ -10,9 +10,13 @@ This project demonstrates an end-to-end vulnerability assessment and remediation
 
 # Key Results
 
-• Initial Baseline Scan: Identified 60+ vulnerabilities across the target host, including 5 Critical findings (CVSS 9.8–10.0) and multiple High-severity service exposures.
-• Targeted Remediation: Eliminated two immediate remote root-access vectors—an unauthenticated port 1524 bind shell backdoor and a VNC service configured with default credentials.
-• Verification Scan: Re-scanned the host post-remediation to confirm both Critical remote access paths were closed and no longer reachable over the network.
+• **Initial Baseline Scan**: Identified 67 vulnerabilities across the target host (192.168.56.101), including 5 Critical findings (CVSS v3.0 9.8–10.0) and multiple High-severity service exposures.
+
+• **Targeted Remediation**: Closed two immediate remote root-access vectors—the VNC service using the default password credential (TCP/5900) and the unauthenticated ingreslock bind shell backdoor (TCP/1524)—and mitigated SSLv2/SSLv3 exposure by enforcing TLS without SSLv2/SSLv3 in Postfix and disabling legacy SSL on PostgreSQL 8.3 as a lab workaround.
+
+• **End-of-Life Risk Documentation**: Documented Ubuntu 8.04 LTS (Canonical Ubuntu Linux SEoL, CVSS v3.0 10.0) as an OS-level risk requiring decommissioning and migration to a supported LTS release rather than in-place patching.
+
+• **Verification Scan**: Re-scanned the host with the same unauthenticated Basic Network Scan template and verified closed ports locally (netstat, ss) and active Postfix settings (postconf) to confirm risk reduction.
 
 
 # Lab Architecture & Scope
@@ -62,7 +66,6 @@ sudo killall Xtightvnc
 ```
 <img width="572" height="70" alt="image" src="https://github.com/user-attachments/assets/bf1cbeae-ddcf-41b0-a537-29fa23b1fe07" />
 
-Use code with caution.
 • Verify Port 5900 is Closed:
 ```bash
 sudo netstat -tulnp | grep 5900
@@ -151,13 +154,15 @@ sed -i '76s/.*/ssl = off/' /etc/postgresql/8.3/main/postgresql.conf
 
 After applying OS- and service-level fixes, I re-ran the unauthenticated Basic Network Scan against 192.168.56.101 using the same Nessus template to confirm the changes took effect over the network:
 
-• ** VNC Server 'password' Password (Plugin 61708 | TCP/5900)**: Cleared after stopping Xtightvnc and confirming port 5900 was no longer listening with netstat. (Note: Stopping the process closes it for the current session; disabling the startup service keeps it closed after a reboot.)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-• Bind Shell Backdoor Detection (Plugin 51988 | TCP/1524): Cleared persistently after commenting out ingreslock in /etc/inetd.conf, restarting openbsd-inetd, and verifying port 1524 was closed with ss.
+**VNC Server 'password' Password (Plugin 61708 | TCP/5900)**: Cleared after stopping Xtightvnc and confirming port 5900 was no longer listening with netstat. (Note: Stopping the process closes it for the current session; disabling the startup service keeps it closed after a reboot.)
 
-• SSL Version 2 and 3 Protocol Detection (Plugin 20007): Updated Postfix with smtpd_tls_security_level=encrypt and smtpd_tls_mandatory_protocols=!SSLv2, !SSLv3, restarted Postfix, and checked active settings via postconf. If Plugin 20007 still appears on another port, it indicates another legacy service on Metasploitable 2 is still offering SSLv2/SSLv3.
+**Bind Shell Backdoor Detection (Plugin 51988 | TCP/1524)**: Cleared persistently after commenting out ingreslock in /etc/inetd.conf, restarting openbsd-inetd, and verifying port 1524 was closed with ss.
 
-• Remaining Findings: Lower-priority issues and end-of-life OS findings (Ubuntu 8.04 LTS) remain documented as accepted lab risk because Metasploitable 2 is intentionally vulnerable and cannot be upgraded like a production host.
+**SSL Version 2 and 3 Protocol Detection (Plugin 20007)**: Updated Postfix with smtpd_tls_security_level=encrypt and smtpd_tls_mandatory_protocols=!SSLv2, !SSLv3, restarted Postfix, and checked active settings via postconf. If Plugin 20007 still appears on another port, it indicates another legacy service on Metasploitable 2 is still offering SSLv2/SSLv3.
+
+**Remaining Findings**: Lower-priority issues and end-of-life OS findings (Ubuntu 8.04 LTS) remain documented as accepted lab risk because Metasploitable 2 is intentionally vulnerable and cannot be upgraded like a production host.
 
 
 
