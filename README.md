@@ -151,7 +151,7 @@ sed -i '76s/.*/ssl = off/' /etc/postgresql/8.3/main/postgresql.conf
 
 After applying OS- and service-level fixes, I re-ran the unauthenticated Basic Network Scan against 192.168.56.101 using the same Nessus template to confirm the changes took effect over the network:
 
-• VNC Server 'password' Password (Plugin 61708 | TCP/5900): Cleared after stopping Xtightvnc and confirming port 5900 was no longer listening with netstat. (Note: Stopping the process closes it for the current session; disabling the startup service keeps it closed after a reboot.)
+• ** VNC Server 'password' Password (Plugin 61708 | TCP/5900)**: Cleared after stopping Xtightvnc and confirming port 5900 was no longer listening with netstat. (Note: Stopping the process closes it for the current session; disabling the startup service keeps it closed after a reboot.)
 
 • Bind Shell Backdoor Detection (Plugin 51988 | TCP/1524): Cleared persistently after commenting out ingreslock in /etc/inetd.conf, restarting openbsd-inetd, and verifying port 1524 was closed with ss.
 
