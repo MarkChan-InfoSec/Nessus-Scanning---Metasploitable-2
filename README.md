@@ -149,7 +149,15 @@ sed -i '76s/.*/ssl = off/' /etc/postgresql/8.3/main/postgresql.conf
 ### Verification Scan (After Remediation)
 <img width="1896" height="931" alt="image" src="https://github.com/user-attachments/assets/635b9f2f-8d56-4dc6-ae23-ae32cd124cc6" />
 
+After applying OS- and service-level fixes, I re-ran the unauthenticated Basic Network Scan against 192.168.56.101 using the same Nessus template to confirm the changes took effect over the network:
 
+• VNC Server 'password' Password (Plugin 61708 | TCP/5900): Cleared after stopping Xtightvnc and confirming port 5900 was no longer listening with netstat. (Note: Stopping the process closes it for the current session; disabling the startup service keeps it closed after a reboot.)
+
+• Bind Shell Backdoor Detection (Plugin 51988 | TCP/1524): Cleared persistently after commenting out ingreslock in /etc/inetd.conf, restarting openbsd-inetd, and verifying port 1524 was closed with ss.
+
+• SSL Version 2 and 3 Protocol Detection (Plugin 20007): Updated Postfix with smtpd_tls_security_level=encrypt and smtpd_tls_mandatory_protocols=!SSLv2, !SSLv3, restarted Postfix, and checked active settings via postconf. If Plugin 20007 still appears on another port, it indicates another legacy service on Metasploitable 2 is still offering SSLv2/SSLv3.
+
+• Remaining Findings: Lower-priority issues and end-of-life OS findings (Ubuntu 8.04 LTS) remain documented as accepted lab risk because Metasploitable 2 is intentionally vulnerable and cannot be upgraded like a production host.
 
 
 
